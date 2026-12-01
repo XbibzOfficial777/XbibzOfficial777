@@ -2,7 +2,7 @@
   "stars": 25,
   "contributions": 427,
   "repos": 37,
-  "followers": 30,
+  "followers": 31,
   "languages": [
     [
       "Smali",
@@ -121,9 +121,13 @@
       {
         "c": 0,
         "day": 30,
+        "today": false
+      },
+      {
+        "c": 0,
+        "day": 1,
         "today": true
       },
-      null,
       null,
       null,
       null,
