@@ -141,9 +141,13 @@
       {
         "c": 2,
         "day": 4,
-        "today": true
+        "today": false
       },
-      null
+      {
+        "c": 0,
+        "day": 5,
+        "today": true
+      }
     ]
   ],
   "pins": [
