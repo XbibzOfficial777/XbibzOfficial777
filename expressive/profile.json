@@ -1,7 +1,7 @@
 {
   "version": 1,
   "login": "XbibzOfficial777",
-  "seed": "#c93a2e",
+  "seed": "#b23a2c",
   "seedFromAvatar": false,
   "scheme": "tonalSpot",
   "motion": true,
@@ -21,7 +21,7 @@
   "hero": {
     "greeting": "Halo, saya",
     "name": "Xbibz Official",
-    "subtitle": "Developer dari Indonesia. Saya bikin aplikasi Android,\nwebsite, library bot, dan tools CLI yang benar-benar dipakai.",
+    "subtitle": "Developer dari Indonesia, kebanyakan ngoding malam.\nBikin library bot, aplikasi Android, dan tools CLI.",
     "typing": true,
     "avatarShape": "pill",
     "chips": [
@@ -43,36 +43,36 @@
     "title": "Tentang saya",
     "items": [
       {
-        "icon": "person",
-        "label": "Xbibz Official — developer & technology enthusiast dari Indonesia"
+        "icon": "brand:whatsapp",
+        "label": "WhatsBibz, library bot WhatsApp saya, diunduh ±4,7 ribu kali sebulan di npm"
+      },
+      {
+        "icon": "brand:telegram",
+        "label": "TeleBibz buat bot Telegram, framework Node.js & TypeScript"
       },
       {
         "icon": "desktop_windows",
-        "label": "Fokus di aplikasi Android, website, dan backend yang ringan"
+        "label": "Aplikasi Android pakai Kotlin dan Flutter, contohnya TimeSic"
       },
       {
         "icon": "terminal",
-        "label": "Bikin library bot WhatsApp & Telegram untuk Node.js"
+        "label": "Tools CLI dan jaringan: sqlmap-hybird, evillimiter, xlsx-tool"
       },
       {
         "icon": "palette",
-        "label": "Suka utak-atik AI, otomasi, dan detail antarmuka"
-      },
-      {
-        "icon": "favorite",
-        "label": "Terbuka untuk kolaborasi dan proyek open source"
+        "label": "Suka ngoprek antarmuka, otomasi, dan AI. Ajak kolaborasi juga boleh"
       }
     ]
   },
   "stack": {
-    "title": "Tech stack",
+    "title": "Yang saya pakai",
     "groups": [
       {
         "title": "Bahasa",
         "items": [
           {
-            "icon": "brand:python",
-            "label": "Python"
+            "icon": "code",
+            "label": "Kotlin"
           },
           {
             "icon": "code",
@@ -83,16 +83,20 @@
             "label": "TypeScript"
           },
           {
+            "icon": "brand:python",
+            "label": "Python"
+          },
+          {
             "icon": "code",
-            "label": "Kotlin"
+            "label": "Dart"
           },
           {
             "icon": "brand:rust",
             "label": "Rust"
           },
           {
-            "icon": "code",
-            "label": "Dart"
+            "icon": "terminal",
+            "label": "Go"
           }
         ]
       },
@@ -114,6 +118,14 @@
           {
             "icon": "language",
             "label": "Web"
+          },
+          {
+            "icon": "brand:archlinux",
+            "label": "Linux"
+          },
+          {
+            "icon": "terminal",
+            "label": "Termux"
           }
         ]
       },
@@ -135,6 +147,14 @@
           {
             "icon": "bolt",
             "label": "Otomasi"
+          },
+          {
+            "icon": "bolt",
+            "label": "Firebase"
+          },
+          {
+            "icon": "language",
+            "label": "Cloudflare"
           }
         ]
       }
@@ -152,22 +172,22 @@
     ],
     "overrides": {
       "TimeSic": {
-        "text": "Pemutar musik Android yang modern dan sleek."
+        "text": "Pemutar musik Android, fork Mochy Music dengan tambahan Liquid Glass."
       },
       "evillimiter": {
-        "text": "Monitor, analisis, dan batasi bandwidth perangkat di jaringan lokal."
+        "text": "Monitor dan batasi bandwidth perangkat di jaringan lokal lewat ARP/NDP spoofing."
       },
       "whatsbibz": {
-        "text": "Library WhatsApp Web multi-device untuk Node.js."
+        "text": "Library WhatsApp Web multi-device untuk Node.js, fork Baileys yang saya rawat."
       },
       "telebibz": {
-        "text": "Framework bot Telegram untuk Node.js & TypeScript."
-      },
-      "Bibz-Islamic-App": {
-        "text": "Aplikasi Al-Quran offline-first berbasis Flutter."
+        "text": "Framework bot Telegram untuk Node.js & TypeScript: routing, webhook, plugin, queue."
       },
       "sqlmap-hybird": {
-        "text": "Mesin deteksi SQL injection berbasis Rust + Go."
+        "text": "Mesin deteksi SQL injection berbasis Rust + Go, jadi satu binary native."
+      },
+      "Bibz-Islamic-App": {
+        "text": "Aplikasi Al-Quran offline-first berbasis Flutter, bisa dipakai tanpa koneksi."
       }
     },
     "empty": "Belum ada deskripsi.",
@@ -216,7 +236,7 @@
     "items": [
       {
         "icon": "language",
-        "label": "My website",
+        "label": "Website",
         "url": "https://xbibzofficial.my.id",
         "style": "filled"
       },
@@ -224,13 +244,13 @@
         "icon": "language",
         "label": "Jasa website",
         "url": "https://jasjus.xbibzclone.my.id",
-        "style": "tonal"
+        "style": "outlined"
       },
       {
         "icon": "book_2",
-        "label": "All repositories",
+        "label": "Semua repo",
         "url": "https://github.com/XbibzOfficial777?tab=repositories",
-        "style": "tonal"
+        "style": "outlined"
       }
     ]
   }

@@ -39,13 +39,15 @@ const LANG_ICONS: Record<string, string> = {
 
 // Per-project accent + motif, so every card has its own character
 // instead of six copies of the same template in different words.
+// Hues stay brand-true (WhatsApp green, Telegram blue, ...) but are
+// desaturated so six cards side by side read as one set, not a circus.
 const PROJECT_STYLE: Record<string, { light: string; dark: string; motif: string }> = {
-  timesic: { light: '#0e7c7b', dark: '#5ec8be', motif: 'vinyl' },
-  evillimiter: { light: '#d93a2b', dark: '#ff6b57', motif: 'radar' },
-  whatsbibz: { light: '#178a44', dark: '#4ade80', motif: 'chat' },
-  telebibz: { light: '#1b8ac2', dark: '#56c2f0', motif: 'plane' },
-  'sqlmap-hybird': { light: '#c2410c', dark: '#fb923c', motif: 'shield' },
-  'bibz-islamic-app': { light: '#15803d', dark: '#7bd88f', motif: 'crescent' },
+  timesic: { light: '#17736e', dark: '#63b3a8', motif: 'vinyl' },
+  evillimiter: { light: '#b23a2c', dark: '#dd7358', motif: 'radar' },
+  whatsbibz: { light: '#1e7a43', dark: '#5da873', motif: 'chat' },
+  telebibz: { light: '#1f7aa8', dark: '#5d9ec4', motif: 'plane' },
+  'sqlmap-hybird': { light: '#b45a1e', dark: '#d08a4e', motif: 'shield' },
+  'bibz-islamic-app': { light: '#2e7d46', dark: '#7fae7a', motif: 'crescent' },
 };
 
 function isDark(p: PaletteTheme): boolean {
@@ -141,7 +143,7 @@ export function wrapSvg(w: number, h: number, body: string, title: string, motio
 .pop{transform-box:fill-box;transform-origin:center;animation:pop .65s cubic-bezier(.34,1.4,.64,1) both}
 .fade{animation:fade 1s ease both}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin 36s linear infinite}
-.spin-vinyl{transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite}
+.spin-vinyl{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
 .spin-rev{transform-box:fill-box;transform-origin:center;animation:spin 26s linear infinite reverse}
 .floaty{animation:floaty 5.5s ease-in-out infinite alternate}
 .floaty2{animation:floaty 7s ease-in-out -2s infinite alternate}
@@ -160,7 +162,7 @@ export function wrapSvg(w: number, h: number, body: string, title: string, motio
 @keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes floaty{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
+@keyframes floaty{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @keyframes dash{to{stroke-dashoffset:-28}}
@@ -180,20 +182,20 @@ ${motionCss}`;
 }
 
 function cardBase(w: number, h: number, p: PaletteTheme, fill?: string): string {
-  return `<rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="28" fill="${fill || p.surfaceContainerLow}" stroke="${p.outlineVariant}" stroke-width="1.5"/>`;
+  return `<rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="18" fill="${fill || p.surfaceContainerLow}" stroke="${p.outlineVariant}" stroke-width="1.5"/>`;
 }
 
 function dotGrid(id: string, color: string, opacity: number): string {
   return `<pattern id="${id}" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="${color}" opacity="${opacity}"/></pattern>`;
 }
 
-function sectionHeader(num: string, eyebrow: string, title: string, p: PaletteTheme, accent: string): string {
+// Plain editorial header: title, hairline under it, small accent tick.
+// No numbered eyebrow ("01 — TENTANG") — that is template furniture.
+function sectionHeader(_num: string, _eyebrow: string, title: string, p: PaletteTheme, accent: string): string {
   const parts: string[] = [];
-  parts.push(mono(44, 48, `${num} — ${eyebrow.toUpperCase()}`, 12, accent, 'fade', 0));
-  parts.push(renderText(42, 84, title, 30, p.onSurface, 750, 'rise', 0.05));
-  const tw = textWidth(title, 30, 700);
-  parts.push(`<rect class="grow" style="animation-delay:.25s" x="${(58 + tw).toFixed(1)}" y="74" width="${Math.max(40, W - 110 - tw).toFixed(1)}" height="3" rx="1.5" fill="${p.outlineVariant}"/>`);
-  parts.push(`<circle class="pop" style="animation-delay:.4s" cx="${W - 44}" cy="75" r="5" fill="${accent}"/>`);
+  parts.push(renderText(44, 66, title, 25, p.onSurface, 720, 'rise', 0.05, 'start', ' letter-spacing="-.3"'));
+  parts.push(`<rect class="grow" style="animation-delay:.2s" x="44" y="84" width="${W - 88}" height="1.5" fill="${p.outlineVariant}"/>`);
+  parts.push(`<rect class="grow" style="animation-delay:.2s" x="44" y="83.25" width="44" height="3" rx="1.5" fill="${accent}"/>`);
   return parts.join('');
 }
 
@@ -207,13 +209,13 @@ export function renderChip(
   const w = pad * 2 + iw + gap + textWidth(label, size, 500);
   let bg: string; let fg: string; let iconFill = p.primary;
   if (style === 'tonal') {
-    bg = `<rect x="${x}" y="${y}" width="${w.toFixed(1)}" height="${h}" rx="${h / 2}" fill="${p.secondaryContainer}"/>`;
+    bg = `<rect x="${x}" y="${y}" width="${w.toFixed(1)}" height="${h}" rx="10" fill="${p.secondaryContainer}"/>`;
     fg = p.onSecondaryContainer; iconFill = p.secondary;
   } else if (style === 'filled') {
-    bg = `<rect x="${x}" y="${y}" width="${w.toFixed(1)}" height="${h}" rx="${h / 2}" fill="${p.primary}"/>`;
+    bg = `<rect x="${x}" y="${y}" width="${w.toFixed(1)}" height="${h}" rx="10" fill="${p.primary}"/>`;
     fg = p.onPrimary; iconFill = p.onPrimary;
   } else {
-    bg = `<rect x="${(x + .75).toFixed(1)}" y="${(y + .75).toFixed(1)}" width="${(w - 1.5).toFixed(1)}" height="${h - 1.5}" rx="${h / 2}" fill="none" stroke="${p.outlineVariant}" stroke-width="1.5"/>`;
+    bg = `<rect x="${(x + .75).toFixed(1)}" y="${(y + .75).toFixed(1)}" width="${(w - 1.5).toFixed(1)}" height="${h - 1.5}" rx="10" fill="none" stroke="${p.outlineVariant}" stroke-width="1.5"/>`;
     fg = p.onSurfaceVariant;
   }
   const parts = [bg];
@@ -232,124 +234,92 @@ function eqBars(x: number, baseY: number, color: string, count = 5, maxH = 26, b
   return parts.join('');
 }
 
-function ticker(y: number, h: number, p: PaletteTheme, items: string[]): string {
-  const seg = items.map((i) => `${i}  •  `).join('');
-  const segW = Math.ceil(seg.length * (13 * 0.62 + 2.4));
-  const reps = Math.ceil(W / segW) + 2;
-  let text = '';
-  for (let i = 0; i < reps; i++) text += seg;
-  return `<g clip-path="url(#tickerclip)"><rect x="0" y="${y}" width="${W}" height="${h}" fill="${p.onSurface}"/>` +
-    `<g class="marquee" style="--shift:-${segW}px;--dur:26s">${mono(0, y + h / 2 + 4.5, text, 13, p.surface, '', null, 'start', 2.4)}</g></g>`;
-}
-
-// 1. Hero
+// 1. Hero. One accent, solid type, avatar in a plain arch frame.
+// No marquee, rotating sticker, orbit rings, or sparkle — the name and
+// the photo are the visual.
 export function generateHeroSvg(profile: ProfileConfig, p: PaletteTheme): string {
-  const h = 368;
+  const h = 330;
   const b: string[] = [];
-  b.push(`<defs>${dotGrid('dots', p.primary, 0.35)}<clipPath id="card"><rect width="${W}" height="${h}" rx="28"/></clipPath>` +
-    `<clipPath id="tickerclip"><path d="M0 ${h - 40} H${W} V${h - 28} A28 28 0 0 1 ${W - 28} ${h} H28 A28 28 0 0 1 0 ${h - 28} Z"/></clipPath>` +
-    `<clipPath id="ava"><path d="M612 292 V150 A92 92 0 0 1 796 150 V292 Z"/></clipPath>` +
-    `<path id="ringtext" d="M0 -34 A34 34 0 1 1 -0.01 -34"/></defs>`);
+  b.push(`<defs><clipPath id="card"><rect width="${W}" height="${h}" rx="18"/></clipPath>` +
+    `<clipPath id="ava"><path d="M618 276 V140 A85 85 0 0 1 788 140 V276 Z"/></clipPath></defs>`);
   b.push(cardBase(W, h, p, p.surfaceContainerLow));
   b.push('<g clip-path="url(#card)">');
-  b.push(`<rect x="0" y="0" width="330" height="150" fill="url(#dots)" opacity=".5"/>`);
-  // geometric accents, top-right
-  b.push(`<circle cx="806" cy="34" r="72" fill="none" stroke="${p.secondary}" stroke-width="2" opacity=".45"/>`);
-  b.push(`<circle class="spin-rev" cx="806" cy="34" r="52" fill="none" stroke="${p.primary}" stroke-width="2.5" stroke-dasharray="4 10" opacity=".8"/>`);
-  b.push(`<path class="floaty2" d="M556 52 l7 14 14 7 -14 7 -7 14 -7 -14 -14 -7 14 -7 Z" fill="${p.tertiary}"/>`);
 
-  // avatar in an arch, dashed orbit ring, rotating sticker
-  b.push(`<path d="M600 292 V150 A104 104 0 0 1 808 150 V292 Z" fill="${mix(p.secondary, p.surfaceContainerLow, 0.72)}"/>`);
-  b.push(`<circle class="spin" cx="704" cy="150" r="112" fill="none" stroke="${p.secondary}" stroke-width="2" stroke-dasharray="3 12" opacity=".65"/>`);
+  // avatar in an arch, offset frame behind it
+  b.push(`<path d="M606 276 V140 A97 97 0 0 1 800 140 V276 Z" fill="${p.surfaceContainer}"/>`);
   const avatarUrl = profile.hero.avatarUrl || `https://github.com/${profile.login}.png?size=400`;
-  b.push(`<g class="fade"><image href="${avatarUrl}" x="612" y="58" width="184" height="234" clip-path="url(#ava)" preserveAspectRatio="xMidYMid slice"/></g>`);
-  b.push(`<path d="M612 292 V150 A92 92 0 0 1 796 150 V292" fill="none" stroke="${p.onSurface}" stroke-width="2.5"/>`);
-  b.push(`<g class="floaty"><g transform="translate(606 262)"><circle r="46" fill="${p.primary}"/>` +
-    `<g class="spin"><text class="mono" font-size="10.5" font-weight="700" letter-spacing="2.6" fill="${p.onPrimary}"><textPath href="#ringtext">OPEN SOURCE • XBIBZ • </textPath></text></g>` +
-    renderIcon('bolt', -11, -11, 22, p.onPrimary) + `</g></g>`);
-  b.push(eqBars(742, 316, p.secondary, 5, 24));
+  b.push(`<g class="fade"><image href="${avatarUrl}" x="618" y="55" width="170" height="221" clip-path="url(#ava)" preserveAspectRatio="xMidYMid slice"/></g>`);
+  b.push(`<path d="M618 276 V140 A85 85 0 0 1 788 140 V276" fill="none" stroke="${p.onSurface}" stroke-width="2"/>`);
 
   // text block
   const x = 44;
-  b.push(`<circle cx="${x + 5}" cy="57" r="5" fill="${p.primary}"/><circle class="pulse-dot" cx="${x + 5}" cy="57" r="5" fill="${p.primary}"/>`);
-  b.push(mono(x + 20, 62, `${profile.hero.greeting.toUpperCase()} — ${profile.login.toUpperCase()}`, 12.5, p.onSurfaceVariant, 'fade', 0.05));
-  const nameParts = (profile.hero.name || profile.login).split(' ');
-  const first = nameParts[0];
-  const rest = nameParts.slice(1).join(' ') || '';
+  b.push(`<circle cx="${x + 4}" cy="54" r="4" fill="${p.primary}"/>`);
+  b.push(mono(x + 16, 59, `${profile.hero.greeting.toUpperCase()} — ${profile.login.toUpperCase()}`, 12, p.onSurfaceVariant, 'fade', 0.05));
+  const name = profile.hero.name || profile.login;
   b.push(`<g class="rise" style="animation-delay:.12s">` +
-    renderText(x - 3, 140, first, 78, p.onSurface, 800, '', null, 'start', ' letter-spacing="-1.5"') +
-    renderText(x - 3 + textWidth(first, 78, 700) * 0.84 + 2, 140, '.', 78, p.primary, 800) + `</g>`);
-  if (rest) {
-    b.push(`<g class="rise" style="animation-delay:.22s"><text x="${x - 3}" y="212" font-size="78" font-weight="800" letter-spacing="-1.5" fill="none" stroke="${p.onSurface}" stroke-width="1.6">${escapeHtml(rest)}</text></g>`);
-  }
+    renderText(x - 2, 138, name, 63, p.onSurface, 780, '', null, 'start', ' letter-spacing="-1.2"') +
+    renderText(x - 2 + textWidth(name, 63, 700) * 0.845, 138, '.', 63, p.primary, 780) + `</g>`);
   const subLines: string[] = [];
-  for (const line of profile.hero.subtitle.split('\n')) subLines.push(...wrapText(line, 16.5, 500, 400, 2));
+  for (const line of profile.hero.subtitle.split('\n')) subLines.push(...wrapText(line, 17, 520, 400, 2));
   subLines.slice(0, 2).forEach((line, i) => {
-    b.push(renderText(x, 248 + i * 24, line, 16.5, p.onSurfaceVariant, 450, 'rise', 0.32 + i * 0.08));
+    b.push(renderText(x, 176 + i * 26, line, 17, p.onSurfaceVariant, 450, 'rise', 0.24 + i * 0.08));
   });
   let cx = x;
-  const chipStyles = ['filled', 'tonal', 'outlined'];
   profile.hero.chips.forEach((c, i) => {
-    const { element, width } = renderChip(cx, 288, c.label, p, c.icon, 0.5 + i * 0.1, 34, 14, chipStyles[i % 3]);
+    const { element, width } = renderChip(cx, 228, c.label, p, c.icon, 0.42 + i * 0.09, 34, 14, 'outlined');
     b.push(element);
     cx += width + 8;
   });
+
+  // static meta line instead of a scrolling ticker
+  b.push(`<rect x="44" y="292" width="${W - 88}" height="1.5" fill="${p.outlineVariant}"/>`);
+  b.push(mono(44, 317, 'ANDROID · WEB · CLI · BOT LIBRARY · OPEN SOURCE', 11, p.onSurfaceVariant, 'fade', 0.55, 'start', 1.8));
+  b.push(mono(W - 44, 317, 'INDONESIA', 11, p.onSurfaceVariant, 'fade', 0.55, 'end', 1.8));
   b.push('</g>');
-  b.push(ticker(h - 40, 40, p, ['ANDROID', 'WEB', 'CLI TOOLS', 'BOT LIBRARY', 'OPEN SOURCE', 'INDONESIA']));
   return wrapSvg(W, h, b.join(''), `${profile.hero.greeting} ${profile.hero.name || profile.login}`, profile.motion);
 }
 
-// 2. About
+// 2. About. Plain rows with hairline dividers; one accent for every icon.
 export function generateAboutSvg(profile: ProfileConfig, p: PaletteTheme): string {
   const items = profile.about.items;
-  const rowH = 50;
-  const h = 116 + rowH * items.length + 14;
-  const accents = [p.primary, p.secondary, p.tertiary];
-  const shapes = ['cookie', 'clover', 'sunny', 'flower', 'cookie12'] as const;
+  const rowH = 52;
+  const top = 104;
+  const h = top + rowH * items.length + 16;
   const b: string[] = [cardBase(W, h, p)];
   b.push(sectionHeader('01', 'Tentang', profile.about.title || 'About me', p, p.primary));
   items.forEach((item, i) => {
-    const y = 112 + i * rowH;
-    const accent = accents[i % accents.length];
-    b.push(`<g class="rise" style="animation-delay:${(0.12 + i * 0.09).toFixed(2)}s">`);
-    if (i % 2 === 0) b.push(`<rect x="36" y="${y}" width="${W - 72}" height="${rowH - 8}" rx="16" fill="${p.surfaceContainer}"/>`);
-    b.push(mono(58, y + rowH / 2 + 1, String(i + 1).padStart(2, '0'), 13, accent));
-    b.push(`<path d="${generateShapePath(shapes[i % shapes.length], 116, y + (rowH - 8) / 2, 17)}" fill="${mix(accent, p.surfaceContainerLow, 0.78)}"/>`);
-    b.push(renderIcon(item.icon, 107, y + (rowH - 8) / 2 - 9, 18, accent));
-    b.push(renderText(146, y + rowH / 2 + 2, item.label, 16.5, p.onSurface, 520));
-    b.push(`<circle cx="${W - 62}" cy="${y + (rowH - 8) / 2}" r="3.5" fill="${accent}" opacity=".8"/>`);
+    const y = top + i * rowH;
+    b.push(`<g class="rise" style="animation-delay:${(0.1 + i * 0.07).toFixed(2)}s">`);
+    if (i > 0) b.push(`<rect x="44" y="${y}" width="${W - 88}" height="1" fill="${p.outlineVariant}" opacity=".6"/>`);
+    b.push(`<rect x="44" y="${y + 10}" width="34" height="34" rx="10" fill="${p.surfaceContainer}"/>`);
+    b.push(renderIcon(item.icon, 52, y + 18, 18, p.primary));
+    b.push(renderText(96, y + rowH / 2 + 6, item.label, 16, p.onSurface, 500));
     b.push('</g>');
   });
   return wrapSvg(W, h, b.join(''), profile.about.title || 'About me', profile.motion);
 }
 
-// 3. Stack
+// 3. Stack. Three plain lists. No pills, no trailing dots, no dot grid.
 export function generateStackSvg(profile: ProfileConfig, p: PaletteTheme): string {
   const groups = profile.stack.groups;
   const maxItems = Math.max(...groups.map((g) => g.items.length), 1);
-  const h = 150 + maxItems * 46 + 18;
-  const accents = [p.primary, p.secondary, p.tertiary];
-  const b: string[] = [`<defs>${dotGrid('dots2', p.secondary, 0.3)}</defs>`, cardBase(W, h, p)];
-  b.push(`<rect x="${W - 240}" y="0" width="240" height="110" fill="url(#dots2)" opacity=".45"/>`);
-  b.push(sectionHeader('02', 'Peralatan', profile.stack.title || 'Tech stack', p, p.secondary));
-  const colW = (W - 88 - (groups.length - 1) * 20) / groups.length;
+  const rowH = 40;
+  const top = 148;
+  const h = top + maxItems * rowH + 14;
+  const b: string[] = [cardBase(W, h, p)];
+  b.push(sectionHeader('02', 'Peralatan', profile.stack.title || 'Tech stack', p, p.primary));
+  const colW = (W - 88 - (groups.length - 1) * 28) / groups.length;
   groups.forEach((group, gi) => {
-    const x = 44 + gi * (colW + 20);
-    const accent = accents[gi % accents.length];
-    b.push(`<g class="rise" style="animation-delay:${(0.1 + gi * 0.1).toFixed(2)}s">`);
-    b.push(`<rect x="${x}" y="112" width="26" height="5" rx="2.5" fill="${accent}"/>`);
-    b.push(mono(x, 140, group.title.toUpperCase(), 12.5, p.onSurfaceVariant));
+    const x = 44 + gi * (colW + 28);
+    b.push(`<g class="rise" style="animation-delay:${(0.08 + gi * 0.08).toFixed(2)}s">`);
+    b.push(mono(x, 126, group.title.toUpperCase(), 11.5, p.onSurfaceVariant));
     b.push('</g>');
     group.items.forEach((item, i) => {
-      const y = 154 + i * 46;
-      const filled = i % 3 === 0;
-      b.push(`<g class="pop" style="animation-delay:${(0.18 + gi * 0.1 + i * 0.06).toFixed(2)}s">`);
-      b.push(filled
-        ? `<rect x="${x}" y="${y}" width="${colW}" height="38" rx="19" fill="${mix(accent, p.surfaceContainerLow, 0.82)}"/>`
-        : `<rect x="${x + .75}" y="${y + .75}" width="${colW - 1.5}" height="36.5" rx="18" fill="none" stroke="${p.outlineVariant}" stroke-width="1.5"/>`);
-      b.push(renderIcon(item.icon, x + 16, y + 10, 18, accent));
-      b.push(renderText(x + 44, y + 25, item.label, 15, p.onSurface, 550));
-      b.push(`<circle cx="${x + colW - 18}" cy="${y + 19}" r="3" fill="${accent}" opacity="${filled ? 0.9 : 0.45}"/>`);
+      const y = top + i * rowH;
+      b.push(`<g class="rise" style="animation-delay:${(0.14 + gi * 0.08 + i * 0.04).toFixed(2)}s">`);
+      if (i > 0) b.push(`<rect x="${x}" y="${y}" width="${colW}" height="1" fill="${p.outlineVariant}" opacity=".55"/>`);
+      b.push(renderIcon(item.icon, x + 2, y + 11, 18, p.onSurfaceVariant));
+      b.push(renderText(x + 32, y + 25, item.label, 15.5, p.onSurface, 550));
       b.push('</g>');
     });
   });
@@ -372,8 +342,7 @@ function projectMotif(motif: string, accent: string, p: PaletteTheme, index: num
         `<circle cx="356" cy="58" r="38" fill="none" stroke="#f2efe9" stroke-width="1.4" opacity=".3"/>` +
         `<circle cx="356" cy="58" r="29" fill="none" stroke="#f2efe9" stroke-width="1.4" opacity=".18"/>` +
         `<circle cx="356" cy="58" r="16" fill="${accent}"/><circle cx="356" cy="58" r="4" fill="${p.surfaceContainerLow}"/>` +
-        `<circle cx="356" cy="24" r="3" fill="#f2efe9" opacity=".85"/></g></g>` +
-        eqBars(330, 196, accent, 5, 30);
+        `<circle cx="356" cy="24" r="3" fill="#f2efe9" opacity=".85"/></g></g>`;
     case 'radar':
       return `<g fill="none" stroke="${accent}"><circle cx="360" cy="56" r="17" opacity=".75"/><circle cx="360" cy="56" r="33" opacity=".5"/><circle cx="360" cy="56" r="49" opacity=".3"/>` +
         `<path d="M311 56 H409 M360 7 V105" opacity=".25"/></g>` +
@@ -408,44 +377,38 @@ function projectMotif(motif: string, accent: string, p: PaletteTheme, index: num
   }
 }
 
-// 4. Project card
+// 4. Project card. Motif stays as the card's character; the loud parts
+// (colored side bar, giant outline number, duplicate language chip) go.
 export function generateProjectCardSvg(pin: PinnedRepo, index: number, p: PaletteTheme, motion = true): string {
-  const w = 412; const h = 244;
+  const w = 412; const h = 240;
   const d0 = 0.07 * index;
   const { color: accent, motif } = accentFor(pin, index, p);
   const ic = pickProjectIcon(pin);
   const b: string[] = [];
-  b.push(`<defs><clipPath id="pcard"><rect width="${w}" height="${h}" rx="26"/></clipPath></defs>`);
-  b.push(`<rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="26" fill="${p.surfaceContainerLow}" stroke="${p.outlineVariant}" stroke-width="1.5"/>`);
+  b.push(`<defs><clipPath id="pcard"><rect width="${w}" height="${h}" rx="18"/></clipPath></defs>`);
+  b.push(`<rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="18" fill="${p.surfaceContainerLow}" stroke="${p.outlineVariant}" stroke-width="1.5"/>`);
   b.push('<g clip-path="url(#pcard)">');
-  b.push(`<rect class="grow" style="animation-delay:${d0}s" x="0" y="0" width="7" height="${h}" fill="${accent}"/>`);
-  b.push(`<text x="${w - 18}" y="${h - 14}" font-size="64" font-weight="800" text-anchor="end" fill="none" stroke="${p.outlineVariant}" stroke-width="1.2" opacity=".55">${String(index + 1).padStart(2, '0')}</text>`);
-  b.push(projectMotif(motif, accent, p, index));
+  b.push(`<g opacity=".92">${projectMotif(motif, accent, p, index)}</g>`);
   b.push('</g>');
-  b.push(`<g class="pop" style="animation-delay:${d0}s"><rect x="26" y="24" width="54" height="54" rx="17" fill="${mix(accent, p.surfaceContainerLow, 0.8)}"/>` +
-    renderIcon(ic, 39, 37, 28, accent) + `</g>`);
-  b.push(mono(94, 46, (pin.language || 'PROJECT').toUpperCase(), 11, accent, 'fade', d0 + 0.08));
-  if (pin.fork) b.push(mono(94, 66, 'FORK', 11, p.onSurfaceVariant, 'fade', d0 + 0.12));
-  b.push(`<circle cx="${w - 34}" cy="${h - 34}" r="17" fill="${p.surfaceContainer}"/>` + renderIcon('arrow_outward', w - 43, h - 43, 18, p.onSurfaceVariant));
-  b.push(renderText(26, 126, pin.name, 27, p.onSurface, 750, 'rise', d0 + 0.1, 'start', ' letter-spacing="-.4"'));
-  const descLines = wrapText(pin.text || 'Belum ada deskripsi.', 15, w - 96, 400, 2);
+  b.push(`<g class="pop" style="animation-delay:${d0}s"><rect x="26" y="24" width="50" height="50" rx="14" fill="${mix(accent, p.surfaceContainerLow, 0.84)}"/>` +
+    renderIcon(ic, 38, 36, 26, accent) + `</g>`);
+  b.push(mono(92, 46, (pin.language || 'PROJECT').toUpperCase(), 11, accent, 'fade', d0 + 0.08));
+  if (pin.fork) b.push(mono(92, 66, 'FORK', 11, p.onSurfaceVariant, 'fade', d0 + 0.12));
+  b.push(renderText(26, 126, pin.name, 27, p.onSurface, 740, 'rise', d0 + 0.1, 'start', ' letter-spacing="-.4"'));
+  const descLines = wrapText(pin.text || 'Belum ada deskripsi.', 15, w - 80, 400, 2);
   descLines.forEach((line, i) => {
-    b.push(renderText(26, 152 + i * 22, line, 15, p.onSurfaceVariant, 450, 'rise', d0 + 0.18 + i * 0.06));
+    b.push(renderText(26, 154 + i * 22, line, 15, p.onSurfaceVariant, 450, 'rise', d0 + 0.18 + i * 0.06));
   });
-  let x = 26;
-  const tags = [pin.language, ...(pin.topics || []).slice(0, 1)].filter(Boolean) as string[];
-  tags.slice(0, 2).forEach((tag, i) => {
-    const { element, width } = renderChip(x, 196, tag, p, undefined, d0 + 0.3 + i * 0.07, 28, 12.5, i === 0 ? 'tonal' : 'outlined');
-    b.push(element);
-    x += width + 7;
-  });
-  if (pin.stars !== undefined && pin.stars !== null) {
+  b.push(`<rect x="26" y="198" width="${w - 52}" height="1" fill="${p.outlineVariant}" opacity=".7"/>`);
+  const tags = (pin.topics || []).slice(0, 2).join('  ·  ');
+  if (tags) b.push(mono(26, 224, tags, 11, p.onSurfaceVariant, 'fade', d0 + 0.3, 'start', 0.6));
+  if (pin.stars !== undefined && pin.stars !== null && pin.stars > 0) {
     const label = `${pin.stars}`;
-    const sw = textWidth(label, 14, 600);
-    b.push(`<g class="pop" style="animation-delay:${(d0 + 0.42).toFixed(2)}s">` +
-      renderIcon('star', x + 4, 201, 18, p.tertiary) +
-      renderText(x + 28 + sw, 215, label, 14, p.onSurfaceVariant, 650, '', null, 'end') + `</g>`);
+    b.push(`<g class="fade" style="animation-delay:${(d0 + 0.36).toFixed(2)}s">` +
+      renderIcon('star', w - 96, 207, 16, p.tertiary) +
+      renderText(w - 74, 220, label, 13.5, p.onSurfaceVariant, 650) + `</g>`);
   }
+  b.push(`<circle cx="${w - 42}" cy="216" r="16" fill="${p.surfaceContainer}"/>` + renderIcon('arrow_outward', w - 50, 208, 16, p.onSurfaceVariant));
   return wrapSvg(w, h, b.join(''), pin.name, motion);
 }
 
@@ -464,24 +427,22 @@ export function generateStatsSvg(profile: ProfileConfig, stats: StatsData, p: Pa
   }
   const h = 442 + row * 26;
   const b: string[] = [cardBase(W, h, p)];
-  b.push(sectionHeader('03', 'GitHub', profile.stats.title || 'GitHub activity', p, p.tertiary));
+  b.push(sectionHeader('03', 'GitHub', profile.stats.title || 'GitHub activity', p, p.primary));
   const tiles = [
-    { ic: 'star', val: `${stats.stars}`, label: profile.stats.stars || 'Stars', accent: p.tertiary },
-    { ic: 'commit', val: `${stats.contributions}`, label: profile.stats.contributions || 'Contributions', accent: p.primary },
-    { ic: 'book_2', val: `${stats.repos}`, label: profile.stats.repos || 'Repos', accent: p.secondary },
-    { ic: 'group', val: `${stats.followers}`, label: profile.stats.followers || 'Followers', accent: p.primary },
+    { ic: 'star', val: `${stats.stars}`, label: profile.stats.stars || 'Stars' },
+    { ic: 'commit', val: `${stats.contributions}`, label: profile.stats.contributions || 'Contributions' },
+    { ic: 'book_2', val: `${stats.repos}`, label: profile.stats.repos || 'Repos' },
+    { ic: 'group', val: `${stats.followers}`, label: profile.stats.followers || 'Followers' },
   ];
   tiles.forEach((t, i) => {
     const tx = 44 + (i % 2) * 196;
     const ty = 116 + Math.floor(i / 2) * 108;
     const d = 0.1 + i * 0.09;
     b.push(`<g class="rise" style="animation-delay:${d.toFixed(2)}s">`);
-    b.push(`<rect x="${tx}" y="${ty}" width="184" height="96" rx="22" fill="${p.surfaceContainer}"/>`);
-    b.push(`<rect x="${tx}" y="${ty}" width="6" height="96" rx="3" fill="${t.accent}"/>`);
-    b.push(renderIcon(t.ic, tx + 20, ty + 18, 20, t.accent));
-    b.push(renderText(tx + 20, ty + 72, t.val, 34, p.onSurface, 780));
-    b.push(renderText(tx + 20 + textWidth(t.val, 34, 700) + 10, ty + 72, t.label, 12.5, p.onSurfaceVariant, 550));
-    b.push(eqBars(tx + 146, ty + 36, t.accent, 3, 18, 4, 3));
+    b.push(`<rect x="${tx}" y="${ty}" width="184" height="96" rx="16" fill="${p.surfaceContainer}"/>`);
+    b.push(renderIcon(t.ic, tx + 18, ty + 16, 18, p.primary));
+    b.push(mono(tx + 44, ty + 30, t.label.toUpperCase(), 11, p.onSurfaceVariant));
+    b.push(renderText(tx + 18, ty + 76, t.val, 36, p.onSurface, 760));
     b.push('</g>');
   });
   // calendar
@@ -507,15 +468,14 @@ export function generateStatsSvg(profile: ProfileConfig, stats: StatsData, p: Pa
       const cy = 162 + wi * (ch + 6);
       const delay = 0.22 + (wi + di) * 0.045;
       if (!d) {
-        b.push(`<rect class="pop" style="animation-delay:${delay.toFixed(2)}s" x="${(cx + .75).toFixed(1)}" y="${cy + .75}" width="${(cw - 1.5).toFixed(1)}" height="${ch - 1.5}" rx="13" fill="none" stroke="${p.outlineVariant}" stroke-width="1.5" stroke-dasharray="4 4"/>`);
+        b.push(`<rect class="pop" style="animation-delay:${delay.toFixed(2)}s" x="${(cx + .75).toFixed(1)}" y="${cy + .75}" width="${(cw - 1.5).toFixed(1)}" height="${ch - 1.5}" rx="10" fill="none" stroke="${p.outlineVariant}" stroke-width="1.5" stroke-dasharray="4 4"/>`);
         return;
       }
       const day = d as { c: number; day: number; today: boolean };
       const lvl = day.c === 0 ? 0 : Math.min(4, Math.max(1, Math.round((4 * day.c) / maxContrib)));
       const fg = lvl >= 3 ? p.onPrimary : p.onSurfaceVariant;
-      let cell = `<rect x="${cx.toFixed(1)}" y="${cy}" width="${cw.toFixed(1)}" height="${ch}" rx="13" fill="${levels[lvl]}"/>`;
-      if (day.today) cell += `<rect class="ring-pulse" x="${(cx - 2).toFixed(1)}" y="${cy - 2}" width="${(cw + 4).toFixed(1)}" height="${ch + 4}" rx="15" fill="none" stroke="${p.primary}" stroke-width="2"/>` +
-        `<rect x="${(cx - 2).toFixed(1)}" y="${cy - 2}" width="${(cw + 4).toFixed(1)}" height="${ch + 4}" rx="15" fill="none" stroke="${p.primary}" stroke-width="2"/>`;
+      let cell = `<rect x="${cx.toFixed(1)}" y="${cy}" width="${cw.toFixed(1)}" height="${ch}" rx="10" fill="${levels[lvl]}"/>`;
+      if (day.today) cell += `<rect x="${(cx - 2).toFixed(1)}" y="${cy - 2}" width="${(cw + 4).toFixed(1)}" height="${ch + 4}" rx="12" fill="none" stroke="${p.primary}" stroke-width="2"/>`;
       cell += renderText(cx + cw / 2, cy + ch / 2 + 5, String(day.day), 14, fg, 650, '', null, 'middle');
       b.push(`<g class="pop" style="animation-delay:${delay.toFixed(2)}s">${cell}</g>`);
     });
@@ -531,7 +491,7 @@ export function generateStatsSvg(profile: ProfileConfig, stats: StatsData, p: Pa
     const k = (bw - gaps) / (widths.reduce((a, c) => a + c, 0) || 1);
     let sx = 44;
     widths.forEach((sw, i) => {
-      b.push(`<rect class="grow" style="animation-delay:${(0.45 + i * 0.09).toFixed(2)}s" x="${sx.toFixed(1)}" y="${ly + 14}" width="${(sw * k).toFixed(1)}" height="15" rx="7.5" fill="${colors[i % colors.length]}"/>`);
+      b.push(`<rect class="grow" style="animation-delay:${(0.45 + i * 0.09).toFixed(2)}s" x="${sx.toFixed(1)}" y="${ly + 14}" width="${(sw * k).toFixed(1)}" height="10" rx="5" fill="${colors[i % colors.length]}"/>`);
       sx += sw * k + 4;
     });
     legend.forEach(([lx, lrow, label], i) => {
@@ -543,7 +503,9 @@ export function generateStatsSvg(profile: ProfileConfig, stats: StatsData, p: Pa
   return wrapSvg(W, h, b.join(''), profile.stats.title || 'GitHub activity', profile.motion);
 }
 
-// 6. Streak
+// 6. Streak. Current panel shows the last 7 days as dots (real data
+// from the contribution calendar); longest panel a quiet progress track
+// of current vs. longest. No eq bars, no dotted trail, no pulse rings.
 export function generateStreakSvg(profile: ProfileConfig, stats: StatsData, p: PaletteTheme): string {
   const h = 196;
   const current = profile.streak.currentStreakCount ?? 0;
@@ -551,33 +513,41 @@ export function generateStreakSvg(profile: ProfileConfig, stats: StatsData, p: P
   const b: string[] = [cardBase(W, h, p)];
   b.push(sectionHeader('04', 'Konsistensi', profile.streak.title || 'Streak', p, p.primary));
   const cardW = (W - 88 - 20) / 2;
-  // current, with pulse rings
-  b.push(`<g class="rise" style="animation-delay:.12s"><rect x="44" y="104" width="${cardW}" height="72" rx="20" fill="${p.surfaceContainer}"/>`);
-  b.push(`<circle cx="92" cy="140" r="24" fill="none" stroke="${p.primary}" stroke-width="2" opacity=".5"/><circle class="ring-pulse" cx="92" cy="140" r="24" fill="none" stroke="${p.primary}" stroke-width="2"/>`);
-  b.push(renderIcon('bolt', 80, 128, 24, p.primary));
-  b.push(renderText(132, 140, `${current} ${profile.streak.days || 'hari'}`, 27, p.onSurface, 780));
-  b.push(renderText(132, 162, profile.streak.current || 'Current streak', 13.5, p.onSurfaceVariant, 550));
-  b.push(eqBars(44 + cardW - 52, 164, p.primary, 4, 26, 5, 4));
+  // current streak + last-7-days dots
+  b.push(`<g class="rise" style="animation-delay:.12s"><rect x="44" y="104" width="${cardW}" height="72" rx="16" fill="${p.surfaceContainer}"/>`);
+  b.push(renderIcon('bolt', 68, 128, 24, p.primary));
+  b.push(renderText(108, 140, `${current} ${profile.streak.days || 'hari'}`, 27, p.onSurface, 760));
+  b.push(renderText(108, 162, profile.streak.current || 'Current streak', 13.5, p.onSurfaceVariant, 550));
+  const flat = (stats.days || []).flat().filter(Boolean) as unknown as { c: number; today: boolean }[];
+  const week = flat.slice(-7);
+  week.forEach((d, i) => {
+    const cx = 44 + cardW - 118 + i * 16;
+    const active = d.c > 0;
+    b.push(`<circle cx="${cx}" cy="140" r="5" fill="${active ? p.primary : 'none'}" ${active ? '' : `stroke="${p.outline}" stroke-width="1.5"`}/>`);
+  });
+  b.push(mono(44 + cardW - 118, 162, '7 HARI TERAKHIR', 9.5, p.onSurfaceVariant, '', null, 'start', 1.2));
   b.push('</g>');
-  // longest, with a dotted trail
+  // longest streak + progress track
   const x2 = 44 + cardW + 20;
-  b.push(`<g class="rise" style="animation-delay:.22s"><rect x="${x2}" y="104" width="${cardW}" height="72" rx="20" fill="${p.surfaceContainer}"/>`);
-  b.push(`<path class="dash" d="M${x2 + cardW - 130} 158 C ${x2 + cardW - 90} 118, ${x2 + cardW - 60} 158, ${x2 + cardW - 26} 122" fill="none" stroke="${p.tertiary}" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/>`);
-  b.push(renderIcon('star', x2 + 28, 128, 24, p.tertiary));
-  b.push(renderText(x2 + 68, 140, `${longest} ${profile.streak.days || 'hari'}`, 27, p.onSurface, 780));
-  b.push(renderText(x2 + 68, 162, profile.streak.longest || 'Longest this year', 13.5, p.onSurfaceVariant, 550));
+  b.push(`<g class="rise" style="animation-delay:.22s"><rect x="${x2}" y="104" width="${cardW}" height="72" rx="16" fill="${p.surfaceContainer}"/>`);
+  b.push(renderIcon('star', x2 + 24, 128, 24, p.tertiary));
+  b.push(renderText(x2 + 64, 140, `${longest} ${profile.streak.days || 'hari'}`, 27, p.onSurface, 760));
+  b.push(renderText(x2 + 64, 162, profile.streak.longest || 'Longest this year', 13.5, p.onSurfaceVariant, 550));
+  const trackW = 110;
+  const ratio = longest > 0 ? Math.min(1, current / longest) : 0;
+  b.push(`<rect x="${x2 + cardW - 24 - trackW}" y="134" width="${trackW}" height="6" rx="3" fill="${p.surfaceContainerHighest}"/>`);
+  b.push(`<rect class="grow" style="animation-delay:.4s" x="${x2 + cardW - 24 - trackW}" y="134" width="${Math.max(6, trackW * ratio).toFixed(1)}" height="6" rx="3" fill="${p.tertiary}"/>`);
+  b.push(mono(x2 + cardW - 24 - trackW, 162, `${current}/${longest}`, 9.5, p.onSurfaceVariant, '', null, 'start', 1.2));
   b.push('</g>');
-  void stats;
   return wrapSvg(W, h, b.join(''), profile.streak.title || 'Streak', profile.motion);
 }
 
-// 7. Divider
+// 7. Divider. A hairline and one small diamond. Nothing travels.
 export function generateWaveSvg(p: PaletteTheme, motion = true): string {
-  const h = 36;
+  const h = 28;
   const b: string[] = [];
-  b.push(`<path d="M40 18 H800" stroke="${p.outlineVariant}" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>`);
-  b.push(`<g class="travel"><circle cx="40" cy="18" r="6" fill="${p.primary}"/><circle class="pulse-dot" cx="40" cy="18" r="6" fill="${p.primary}"/></g>`);
-  b.push(`<path class="spin" d="M420 6 l5 12 -5 12 -5 -12 Z" fill="${p.secondary}"/>`);
+  b.push(`<rect x="44" y="13" width="${W - 88}" height="1.5" fill="${p.outlineVariant}"/>`);
+  b.push(`<path d="M420 6 l6 8 -6 8 -6 -8 Z" fill="${p.surfaceContainerLow}" stroke="${p.primary}" stroke-width="1.5"/>`);
   return wrapSvg(W, h, b.join(''), 'divider', motion);
 }
 
@@ -589,7 +559,7 @@ export function generateButtonSvg(label: string, ic: string, kind: 'filled' | 't
   if (kind === 'filled') { bg = p.primary; fg = p.onPrimary; }
   else if (kind === 'tonal') { bg = p.secondaryContainer; fg = p.onSecondaryContainer; }
   else { bg = p.surfaceContainerLow; fg = p.onSurface; }
-  const b: string[] = [`<g class="pop"><rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="${h / 2}" fill="${bg}" ${kind === 'outlined' ? `stroke="${p.outlineVariant}" stroke-width="1.5"` : ''}/>`];
+  const b: string[] = [`<g class="pop"><rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="14" fill="${bg}" ${kind === 'outlined' ? `stroke="${p.outlineVariant}" stroke-width="1.5"` : ''}/>`];
   b.push(renderIcon(ic, 24, (h - 21) / 2, 21, fg));
   b.push(renderText(24 + 21 + 9, h / 2 + 6, label, size, fg, 650));
   b.push(renderIcon('arrow_outward', w - 34, (h - 17) / 2, 17, fg));
@@ -600,11 +570,10 @@ export function generateButtonSvg(label: string, ic: string, kind: 'filled' | 't
 // 9. Social pill
 export function generateSocialPillSvg(label: string, ic: string, p: PaletteTheme, motion = true): string {
   const h = 46; const size = 15;
-  const w = Math.round(20 * 2 + 19 + 8 + textWidth(label, size, 600) + 14);
-  const b: string[] = [`<g class="pop"><rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="${h / 2}" fill="${p.surfaceContainerLow}" stroke="${p.outlineVariant}" stroke-width="1.5"/>`];
+  const w = Math.round(20 * 2 + 19 + 8 + textWidth(label, size, 600));
+  const b: string[] = [`<g class="pop"><rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="14" fill="${p.surfaceContainerLow}" stroke="${p.outlineVariant}" stroke-width="1.5"/>`];
   b.push(renderIcon(ic, 18, (h - 19) / 2, 19, p.primary));
   b.push(renderText(18 + 19 + 8, h / 2 + 5.5, label, size, p.onSurface, 650));
-  b.push(`<circle cx="${w - 16}" cy="${h / 2}" r="3.5" fill="${p.secondary}"/>`);
   b.push('</g>');
   return wrapSvg(w, h, b.join(''), label, motion);
 }
@@ -612,15 +581,15 @@ export function generateSocialPillSvg(label: string, ic: string, p: PaletteTheme
 // 10. TimeSic showcase banner (always dark, like a player UI)
 export function generateShowcaseSvg(p: PaletteTheme, motion = true): string {
   const w = 412; const h = 165;
-  const ink = '#12161c'; const paper = '#f2efe9'; const dim = '#9aa3ad'; const teal = '#5ec8be';
+  const ink = '#171410'; const paper = '#f0eae0'; const dim = '#a89e8f'; const teal = '#63b3a8';
   const b: string[] = [];
-  b.push(`<defs><clipPath id="show"><rect width="${w}" height="${h}" rx="24"/></clipPath></defs>`);
-  b.push(`<rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="24" fill="${ink}" stroke="${p.outlineVariant}" stroke-width="1.5"/>`);
+  b.push(`<defs><clipPath id="show"><rect width="${w}" height="${h}" rx="18"/></clipPath></defs>`);
+  b.push(`<rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="18" fill="${ink}" stroke="${p.outlineVariant}" stroke-width="1.5"/>`);
   b.push('<g clip-path="url(#show)">');
   b.push(`<circle cx="392" cy="-10" r="70" fill="none" stroke="${teal}" stroke-width="2" opacity=".25"/>`);
   b.push(`<circle class="spin-rev" cx="392" cy="-10" r="48" fill="none" stroke="${teal}" stroke-width="2" stroke-dasharray="3 10" opacity=".4"/>`);
   // vinyl
-  b.push(`<g class="spin-vinyl"><circle cx="76" cy="74" r="52" fill="#0b0e12" stroke="#2c3642" stroke-width="1.5"/>` +
+  b.push(`<g class="spin-vinyl"><circle cx="76" cy="74" r="52" fill="#100e0c" stroke="#38312a" stroke-width="1.5"/>` +
     `<circle cx="76" cy="74" r="42" fill="none" stroke="${paper}" stroke-width="1.2" opacity=".18"/>` +
     `<circle cx="76" cy="74" r="33" fill="none" stroke="${paper}" stroke-width="1.2" opacity=".12"/>` +
     `<circle cx="76" cy="74" r="18" fill="${teal}"/><circle cx="76" cy="74" r="4.5" fill="${ink}"/>` +
@@ -631,12 +600,46 @@ export function generateShowcaseSvg(p: PaletteTheme, motion = true): string {
   b.push(renderText(150, 102, 'Pemutar musik Android', 14.5, dim, 500, 'rise', 0.25));
   b.push(eqBars(330, 104, teal, 5, 34, 6, 5));
   // progress bar
-  b.push(`<rect x="148" y="126" width="236" height="6" rx="3" fill="#2c3642"/>`);
+  b.push(`<rect x="148" y="126" width="236" height="6" rx="3" fill="#332d26"/>`);
   b.push(`<rect class="progress" x="148" y="126" width="236" height="6" rx="3" fill="${teal}"/>`);
   b.push(mono(148, 150, '1:24', 10.5, dim, '', null, 'start', 1));
   b.push(mono(384, 150, '3:47', 10.5, dim, '', null, 'end', 1));
   b.push('</g>');
   return wrapSvg(w, h, b.join(''), 'TimeSic — pemutar musik Android', motion);
+}
+
+// 10b. evillimiter showcase banner (dark, pairs with the TimeSic one)
+export function generateShowcaseEvilSvg(p: PaletteTheme, motion = true): string {
+  const w = 412; const h = 165;
+  const ink = '#171410'; const paper = '#f0eae0'; const dim = '#a89e8f'; const brick = '#dd7358';
+  const b: string[] = [];
+  b.push(`<defs><clipPath id="showevil"><rect width="${w}" height="${h}" rx="18"/></clipPath></defs>`);
+  b.push(`<rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="18" fill="${ink}" stroke="${p.outlineVariant}" stroke-width="1.5"/>`);
+  b.push('<g clip-path="url(#showevil)">');
+  // radar
+  b.push(`<g fill="none" stroke="${brick}"><circle cx="76" cy="78" r="18" opacity=".8"/><circle cx="76" cy="78" r="36" opacity=".5"/><circle cx="76" cy="78" r="54" opacity=".3"/>` +
+    `<path d="M22 78 H130 M76 24 V132" opacity=".25"/></g>`);
+  b.push(`<path class="sweep" style="transform-origin:76px 78px" d="M76 78 L130 78 A54 54 0 0 0 114 40 Z" fill="${brick}" opacity=".25"/>`);
+  b.push(`<circle cx="102" cy="56" r="4" fill="${brick}"/><circle cx="52" cy="98" r="3" fill="${brick}" opacity=".8"/><circle cx="76" cy="78" r="3.5" fill="${brick}"/>`);
+  b.push(mono(148, 39, 'NETWORK TOOL', 11, brick, 'fade', 0.1));
+  b.push(renderText(148, 78, 'evillimiter', 38, paper, 800, 'rise', 0.15, 'start', ' letter-spacing="-.5"'));
+  b.push(renderText(150, 102, 'Batasi bandwidth di jaringan lokal', 14.5, dim, 500, 'rise', 0.25));
+  b.push(`<rect x="148" y="120" width="236" height="1.5" fill="#332d26"/>`);
+  b.push(mono(148, 144, 'ARP · NDP · IPV4/IPV6', 10.5, dim, 'fade', 0.35, 'start', 1.4));
+  b.push('</g>');
+  return wrapSvg(w, h, b.join(''), 'evillimiter — batasi bandwidth di jaringan lokal', motion);
+}
+
+// 11. Projects section strip, so the card grid has a heading like
+// every other section instead of appearing out of nowhere.
+export function generateProjectsHeaderSvg(count: number, p: PaletteTheme, motion = true): string {
+  const h = 58;
+  const b: string[] = [];
+  b.push(renderText(44, 36, 'Proyek pilihan', 25, p.onSurface, 720, 'rise', 0.05, 'start', ' letter-spacing="-.3"'));
+  b.push(mono(W - 44, 34, `${count} REPO`, 11, p.onSurfaceVariant, 'fade', 0.15, 'end', 1.8));
+  b.push(`<rect class="grow" style="animation-delay:.2s" x="44" y="50" width="${W - 88}" height="1.5" fill="${p.outlineVariant}"/>`);
+  b.push(`<rect class="grow" style="animation-delay:.2s" x="44" y="49.25" width="44" height="3" rx="1.5" fill="${p.primary}"/>`);
+  return wrapSvg(W, h, b.join(''), 'Proyek pilihan', motion);
 }
 
 // README markdown. Generated by expressive/scripts/generate.ts — edit
@@ -659,13 +662,14 @@ export function generateReadmeMarkdown(profile: ProfileConfig, pins: PinnedRepo[
   const timesic = pins.find((pin) => pin.name.toLowerCase() === 'timesic');
   const evil = pins.find((pin) => pin.name.toLowerCase() === 'evillimiter');
   const showcase = timesic && evil
-    ? `<a href="${timesic.url}">${pic('showcase-timesic', 'TimeSic — pemutar musik Android', '49%')}</a>&nbsp;<a href="${evil.url}"><img src="assets/expressive-v2/thumb-evillimiter.png" width="49%" alt="Evillimiter — limit devices on your network"></a>`
+    ? `<a href="${timesic.url}">${pic('showcase-timesic', 'TimeSic — pemutar musik Android', '49%')}</a>&nbsp;<a href="${evil.url}">${pic('showcase-evillimiter', 'evillimiter — batasi bandwidth di jaringan lokal', '49%')}</a>`
     : null;
   const blocks: string[] = [
     pic('hero', `${profile.hero.greeting} ${profile.hero.name || profile.login} — developer dari Indonesia`),
     socialsHtml,
     pic('about', profile.about.title || 'About me'),
     pic('stack', profile.stack.title || 'Tech stack'),
+    pic('projects-header', 'Proyek pilihan'),
     ...rows,
     ...(showcase ? [showcase] : []),
     pic('stats', profile.stats.title || 'GitHub activity'),

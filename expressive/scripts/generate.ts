@@ -8,7 +8,8 @@ import type { ProfileConfig, StatsData } from '../src/types';
 import {
   generateHeroSvg, generateAboutSvg, generateStackSvg, generateProjectCardSvg,
   generateStatsSvg, generateStreakSvg, generateWaveSvg, generateButtonSvg,
-  generateSocialPillSvg, generateShowcaseSvg, generateReadmeMarkdown,
+  generateSocialPillSvg, generateShowcaseSvg, generateShowcaseEvilSvg,
+  generateProjectsHeaderSvg, generateReadmeMarkdown,
 } from '../src/utils/svgBuilder';
 
 const profile = profileJson as unknown as ProfileConfig;
@@ -50,6 +51,8 @@ for (const theme of ['light', 'dark'] as const) {
   write('streak', generateStreakSvg(profile, stats, p));
   write('wave', generateWaveSvg(p, profile.motion));
   write('showcase-timesic', generateShowcaseSvg(p, profile.motion));
+  write('showcase-evillimiter', generateShowcaseEvilSvg(p, profile.motion));
+  write('projects-header', generateProjectsHeaderSvg(stats.pins.length, p, profile.motion));
   profile.socials.items.forEach((item, i) =>
     write(`social-${i + 1}`, generateSocialPillSvg(item.label || item.icon.replace('brand:', ''), item.icon, p, profile.motion)));
   stats.pins.forEach((pin, i) =>

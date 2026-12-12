@@ -7,15 +7,17 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/about-dark.svg"><img src="assets/expressive-v2/about-light.svg" width="100%" alt="Tentang saya"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/stack-dark.svg"><img src="assets/expressive-v2/stack-light.svg" width="100%" alt="Tech stack"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/stack-dark.svg"><img src="assets/expressive-v2/stack-light.svg" width="100%" alt="Yang saya pakai"></picture>
 
-<a href="https://github.com/XbibzOfficial777/TimeSic"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/project-timesic-dark.svg"><img src="assets/expressive-v2/project-timesic-light.svg" width="49%" alt="TimeSic — Pemutar musik Android yang modern dan sleek."></picture></a>&nbsp;<a href="https://github.com/XbibzOfficial777/evillimiter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/project-evillimiter-dark.svg"><img src="assets/expressive-v2/project-evillimiter-light.svg" width="49%" alt="evillimiter — Monitor, analisis, dan batasi bandwidth perangkat di jaringan lokal."></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/projects-header-dark.svg"><img src="assets/expressive-v2/projects-header-light.svg" width="100%" alt="Proyek pilihan"></picture>
 
-<a href="https://github.com/XbibzOfficial777/whatsbibz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/project-whatsbibz-dark.svg"><img src="assets/expressive-v2/project-whatsbibz-light.svg" width="49%" alt="whatsbibz — Library WhatsApp Web multi-device untuk Node.js."></picture></a>&nbsp;<a href="https://github.com/XbibzOfficial777/telebibz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/project-telebibz-dark.svg"><img src="assets/expressive-v2/project-telebibz-light.svg" width="49%" alt="telebibz — Framework bot Telegram untuk Node.js &amp; TypeScript."></picture></a>
+<a href="https://github.com/XbibzOfficial777/TimeSic"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/project-timesic-dark.svg"><img src="assets/expressive-v2/project-timesic-light.svg" width="49%" alt="TimeSic — Pemutar musik Android, fork Mochy Music dengan tambahan Liquid Glass."></picture></a>&nbsp;<a href="https://github.com/XbibzOfficial777/evillimiter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/project-evillimiter-dark.svg"><img src="assets/expressive-v2/project-evillimiter-light.svg" width="49%" alt="evillimiter — Monitor dan batasi bandwidth perangkat di jaringan lokal lewat ARP/NDP spoofing."></picture></a>
 
-<a href="https://github.com/XbibzOfficial777/sqlmap-hybird"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/project-sqlmap-hybird-dark.svg"><img src="assets/expressive-v2/project-sqlmap-hybird-light.svg" width="49%" alt="sqlmap-hybird — Mesin deteksi SQL injection berbasis Rust + Go."></picture></a>&nbsp;<a href="https://github.com/XbibzOfficial777/Bibz-Islamic-App"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/project-bibz-islamic-app-dark.svg"><img src="assets/expressive-v2/project-bibz-islamic-app-light.svg" width="49%" alt="Bibz-Islamic-App — Aplikasi Al-Quran offline-first berbasis Flutter."></picture></a>
+<a href="https://github.com/XbibzOfficial777/whatsbibz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/project-whatsbibz-dark.svg"><img src="assets/expressive-v2/project-whatsbibz-light.svg" width="49%" alt="whatsbibz — Library WhatsApp Web multi-device untuk Node.js, fork Baileys yang saya rawat."></picture></a>&nbsp;<a href="https://github.com/XbibzOfficial777/telebibz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/project-telebibz-dark.svg"><img src="assets/expressive-v2/project-telebibz-light.svg" width="49%" alt="telebibz — Framework bot Telegram untuk Node.js &amp; TypeScript: routing, webhook, plugin, queue."></picture></a>
 
-<a href="https://github.com/XbibzOfficial777/TimeSic"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/showcase-timesic-dark.svg"><img src="assets/expressive-v2/showcase-timesic-light.svg" width="49%" alt="TimeSic — pemutar musik Android"></picture></a>&nbsp;<a href="https://github.com/XbibzOfficial777/evillimiter"><img src="assets/expressive-v2/thumb-evillimiter.png" width="49%" alt="Evillimiter — limit devices on your network"></a>
+<a href="https://github.com/XbibzOfficial777/sqlmap-hybird"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/project-sqlmap-hybird-dark.svg"><img src="assets/expressive-v2/project-sqlmap-hybird-light.svg" width="49%" alt="sqlmap-hybird — Mesin deteksi SQL injection berbasis Rust + Go, jadi satu binary native."></picture></a>&nbsp;<a href="https://github.com/XbibzOfficial777/Bibz-Islamic-App"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/project-bibz-islamic-app-dark.svg"><img src="assets/expressive-v2/project-bibz-islamic-app-light.svg" width="49%" alt="Bibz-Islamic-App — Aplikasi Al-Quran offline-first berbasis Flutter, bisa dipakai tanpa koneksi."></picture></a>
+
+<a href="https://github.com/XbibzOfficial777/TimeSic"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/showcase-timesic-dark.svg"><img src="assets/expressive-v2/showcase-timesic-light.svg" width="49%" alt="TimeSic — pemutar musik Android"></picture></a>&nbsp;<a href="https://github.com/XbibzOfficial777/evillimiter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/showcase-evillimiter-dark.svg"><img src="assets/expressive-v2/showcase-evillimiter-light.svg" width="49%" alt="evillimiter — batasi bandwidth di jaringan lokal"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/stats-dark.svg"><img src="assets/expressive-v2/stats-light.svg" width="100%" alt="Aktivitas GitHub"></picture>
 
@@ -23,19 +25,19 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/wave-dark.svg"><img src="assets/expressive-v2/wave-light.svg" width="100%" alt=""></picture>
 
-<a href="https://xbibzofficial.my.id"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/button-1-dark.svg"><img src="assets/expressive-v2/button-1-light.svg" width="auto" height="46" alt="My website"></picture></a>&nbsp;&nbsp;<a href="https://jasjus.xbibzclone.my.id"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/button-2-dark.svg"><img src="assets/expressive-v2/button-2-light.svg" width="auto" height="46" alt="Jasa website"></picture></a>&nbsp;&nbsp;<a href="https://github.com/XbibzOfficial777?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/button-3-dark.svg"><img src="assets/expressive-v2/button-3-light.svg" width="auto" height="46" alt="All repositories"></picture></a>
+<a href="https://xbibzofficial.my.id"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/button-1-dark.svg"><img src="assets/expressive-v2/button-1-light.svg" width="auto" height="46" alt="Website"></picture></a>&nbsp;&nbsp;<a href="https://jasjus.xbibzclone.my.id"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/button-2-dark.svg"><img src="assets/expressive-v2/button-2-light.svg" width="auto" height="46" alt="Jasa website"></picture></a>&nbsp;&nbsp;<a href="https://github.com/XbibzOfficial777?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/expressive-v2/button-3-dark.svg"><img src="assets/expressive-v2/button-3-light.svg" width="auto" height="46" alt="Semua repo"></picture></a>
 
 </div>
 
 <details>
 <summary>Versi teks — proyek &amp; tautan</summary>
 
-- [TimeSic](https://github.com/XbibzOfficial777/TimeSic) — Pemutar musik Android yang modern dan sleek.
-- [evillimiter](https://github.com/XbibzOfficial777/evillimiter) — Monitor, analisis, dan batasi bandwidth perangkat di jaringan lokal.
-- [whatsbibz](https://github.com/XbibzOfficial777/whatsbibz) — Library WhatsApp Web multi-device untuk Node.js.
-- [telebibz](https://github.com/XbibzOfficial777/telebibz) — Framework bot Telegram untuk Node.js & TypeScript.
-- [sqlmap-hybird](https://github.com/XbibzOfficial777/sqlmap-hybird) — Mesin deteksi SQL injection berbasis Rust + Go.
-- [Bibz-Islamic-App](https://github.com/XbibzOfficial777/Bibz-Islamic-App) — Aplikasi Al-Quran offline-first berbasis Flutter.
+- [TimeSic](https://github.com/XbibzOfficial777/TimeSic) — Pemutar musik Android, fork Mochy Music dengan tambahan Liquid Glass.
+- [evillimiter](https://github.com/XbibzOfficial777/evillimiter) — Monitor dan batasi bandwidth perangkat di jaringan lokal lewat ARP/NDP spoofing.
+- [whatsbibz](https://github.com/XbibzOfficial777/whatsbibz) — Library WhatsApp Web multi-device untuk Node.js, fork Baileys yang saya rawat.
+- [telebibz](https://github.com/XbibzOfficial777/telebibz) — Framework bot Telegram untuk Node.js & TypeScript: routing, webhook, plugin, queue.
+- [sqlmap-hybird](https://github.com/XbibzOfficial777/sqlmap-hybird) — Mesin deteksi SQL injection berbasis Rust + Go, jadi satu binary native.
+- [Bibz-Islamic-App](https://github.com/XbibzOfficial777/Bibz-Islamic-App) — Aplikasi Al-Quran offline-first berbasis Flutter, bisa dipakai tanpa koneksi.
 - [Telegram](https://t.me/xbibzofc)
 - [Website](https://xbibzofficial.my.id)
 - [Email](mailto:xbibzofficial@protonmail.com)

@@ -14,7 +14,7 @@
     ],
     [
       "Python",
-      3105372
+      3109020
     ],
     [
       "Dart",
@@ -22,7 +22,7 @@
     ],
     [
       "TypeScript",
-      1794586
+      1809056
     ],
     [
       "HolyC",
@@ -34,7 +34,7 @@
     ],
     [
       "Rust",
-      341015
+      341050
     ]
   ],
   "days": [
@@ -154,7 +154,7 @@
     {
       "name": "TimeSic",
       "url": "https://github.com/XbibzOfficial777/TimeSic",
-      "text": "Pemutar musik Android yang modern dan sleek.",
+      "text": "Pemutar musik Android, fork Mochy Music dengan tambahan Liquid Glass.",
       "fork": false,
       "stars": 4,
       "language": "Kotlin",
@@ -169,7 +169,7 @@
     {
       "name": "evillimiter",
       "url": "https://github.com/XbibzOfficial777/evillimiter",
-      "text": "Monitor, analisis, dan batasi bandwidth perangkat di jaringan lokal.",
+      "text": "Monitor dan batasi bandwidth perangkat di jaringan lokal lewat ARP/NDP spoofing.",
       "fork": false,
       "stars": 3,
       "language": "Python",
@@ -183,7 +183,7 @@
     {
       "name": "whatsbibz",
       "url": "https://github.com/XbibzOfficial777/whatsbibz",
-      "text": "Library WhatsApp Web multi-device untuk Node.js.",
+      "text": "Library WhatsApp Web multi-device untuk Node.js, fork Baileys yang saya rawat.",
       "fork": false,
       "stars": 1,
       "language": "JavaScript",
@@ -204,7 +204,7 @@
     {
       "name": "telebibz",
       "url": "https://github.com/XbibzOfficial777/telebibz",
-      "text": "Framework bot Telegram untuk Node.js & TypeScript.",
+      "text": "Framework bot Telegram untuk Node.js & TypeScript: routing, webhook, plugin, queue.",
       "fork": false,
       "stars": 1,
       "language": "JavaScript",
@@ -225,7 +225,7 @@
     {
       "name": "sqlmap-hybird",
       "url": "https://github.com/XbibzOfficial777/sqlmap-hybird",
-      "text": "Mesin deteksi SQL injection berbasis Rust + Go.",
+      "text": "Mesin deteksi SQL injection berbasis Rust + Go, jadi satu binary native.",
       "fork": false,
       "stars": 1,
       "language": "Go",
@@ -247,7 +247,7 @@
     {
       "name": "Bibz-Islamic-App",
       "url": "https://github.com/XbibzOfficial777/Bibz-Islamic-App",
-      "text": "Aplikasi Al-Quran offline-first berbasis Flutter.",
+      "text": "Aplikasi Al-Quran offline-first berbasis Flutter, bisa dipakai tanpa koneksi.",
       "fork": false,
       "stars": 0,
       "language": "Dart",
