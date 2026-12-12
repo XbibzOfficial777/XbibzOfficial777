@@ -93,8 +93,17 @@ def contribution_days(year, now):
             row.append({"c": item["count"], "day": date.day, "today": date == now} if item else None)
         matrix.append(row)
 
+    # Current streak may span New Year, so include last year's tail.
+    # (Longest streak and the contribution total stay current-year only.)
+    streak_days = days
+    try:
+        prev = json.loads(get(f"https://github-contributions-api.jogruber.de/v4/{USER}?y={year - 1}", github=False))
+        streak_days = prev["contributions"] + days
+    except Exception as err:
+        print(f"previous-year contributions unavailable ({err}); streak is current-year only", file=sys.stderr)
+
     streak = 0
-    for i, item in enumerate(reversed(days)):
+    for i, item in enumerate(reversed(streak_days)):
         if item["count"] > 0:
             streak += 1
         elif i == 0:
