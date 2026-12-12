@@ -3,6 +3,14 @@ import { generateShapePath } from './shapes';
 import { mix, hexToRgb } from './colorUtils';
 import { ICONS } from '../data/defaultData';
 import metricsJson from '../data/metrics.json';
+import fontJson from '../data/font.json';
+
+// Plus Jakarta Sans (variable, subset to Latin + punctuation, ~13 KB
+// woff2) embedded as a data URI: GitHub serves these SVGs as images, so
+// external font files would never load. Embedding makes the typography
+// identical on every device instead of falling back to system fonts.
+// License: expressive/LICENSE-PlusJakartaSans.txt (SIL OFL 1.1).
+const FONT_B64 = (fontJson as { woff2: string }).woff2;
 
 const METRICS = metricsJson as Record<string, Record<string, number>>;
 const W = 840;
@@ -175,7 +183,8 @@ export function wrapSvg(w: number, h: number, body: string, title: string, motio
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 ` : `*{animation:none!important}`;
   const css = `
-text{font-family:'Google Sans Flex','Google Sans',Roboto,'Segoe UI',system-ui,sans-serif}
+@font-face{font-family:'Plus Jakarta Sans';src:url(data:font/woff2;base64,${FONT_B64}) format('woff2');font-weight:200 800;font-style:normal}
+text{font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif}
 .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 ${motionCss}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${escapeHtml(title)}"><title>${escapeHtml(title)}</title><style>${css}</style>${body}</svg>`;
@@ -193,7 +202,7 @@ function dotGrid(id: string, color: string, opacity: number): string {
 // No numbered eyebrow ("01 — TENTANG") — that is template furniture.
 function sectionHeader(_num: string, _eyebrow: string, title: string, p: PaletteTheme, accent: string): string {
   const parts: string[] = [];
-  parts.push(renderText(44, 66, title, 25, p.onSurface, 720, 'rise', 0.05, 'start', ' letter-spacing="-.3"'));
+  parts.push(renderText(44, 66, title, 25, p.onSurface, 750, 'rise', 0.05, 'start', ' letter-spacing="-.3"'));
   parts.push(`<rect class="grow" style="animation-delay:.2s" x="44" y="84" width="${W - 88}" height="1.5" fill="${p.outlineVariant}"/>`);
   parts.push(`<rect class="grow" style="animation-delay:.2s" x="44" y="83.25" width="44" height="3" rx="1.5" fill="${accent}"/>`);
   return parts.join('');
@@ -257,8 +266,8 @@ export function generateHeroSvg(profile: ProfileConfig, p: PaletteTheme): string
   b.push(mono(x + 16, 59, `${profile.hero.greeting.toUpperCase()} — ${profile.login.toUpperCase()}`, 12, p.onSurfaceVariant, 'fade', 0.05));
   const name = profile.hero.name || profile.login;
   b.push(`<g class="rise" style="animation-delay:.12s">` +
-    renderText(x - 2, 138, name, 63, p.onSurface, 780, '', null, 'start', ' letter-spacing="-1.2"') +
-    renderText(x - 2 + textWidth(name, 63, 700) * 0.845, 138, '.', 63, p.primary, 780) + `</g>`);
+    renderText(x - 2, 138, name, 62, p.onSurface, 800, '', null, 'start', ' letter-spacing="-1.2"') +
+    renderText(x - 2 + textWidth(name, 62, 700) * 0.97, 138, '.', 62, p.primary, 800) + `</g>`);
   const subLines: string[] = [];
   for (const line of profile.hero.subtitle.split('\n')) subLines.push(...wrapText(line, 17, 520, 400, 2));
   subLines.slice(0, 2).forEach((line, i) => {
@@ -394,7 +403,7 @@ export function generateProjectCardSvg(pin: PinnedRepo, index: number, p: Palett
     renderIcon(ic, 38, 36, 26, accent) + `</g>`);
   b.push(mono(92, 46, (pin.language || 'PROJECT').toUpperCase(), 11, accent, 'fade', d0 + 0.08));
   if (pin.fork) b.push(mono(92, 66, 'FORK', 11, p.onSurfaceVariant, 'fade', d0 + 0.12));
-  b.push(renderText(26, 126, pin.name, 27, p.onSurface, 740, 'rise', d0 + 0.1, 'start', ' letter-spacing="-.4"'));
+  b.push(renderText(26, 126, pin.name, 27, p.onSurface, 750, 'rise', d0 + 0.1, 'start', ' letter-spacing="-.4"'));
   const descLines = wrapText(pin.text || 'Belum ada deskripsi.', 15, w - 80, 400, 2);
   descLines.forEach((line, i) => {
     b.push(renderText(26, 154 + i * 22, line, 15, p.onSurfaceVariant, 450, 'rise', d0 + 0.18 + i * 0.06));
@@ -442,7 +451,7 @@ export function generateStatsSvg(profile: ProfileConfig, stats: StatsData, p: Pa
     b.push(`<rect x="${tx}" y="${ty}" width="184" height="96" rx="16" fill="${p.surfaceContainer}"/>`);
     b.push(renderIcon(t.ic, tx + 18, ty + 16, 18, p.primary));
     b.push(mono(tx + 44, ty + 30, t.label.toUpperCase(), 11, p.onSurfaceVariant));
-    b.push(renderText(tx + 18, ty + 76, t.val, 36, p.onSurface, 760));
+    b.push(renderText(tx + 18, ty + 76, t.val, 36, p.onSurface, 800));
     b.push('</g>');
   });
   // calendar
@@ -516,7 +525,7 @@ export function generateStreakSvg(profile: ProfileConfig, stats: StatsData, p: P
   // current streak + last-7-days dots
   b.push(`<g class="rise" style="animation-delay:.12s"><rect x="44" y="104" width="${cardW}" height="72" rx="16" fill="${p.surfaceContainer}"/>`);
   b.push(renderIcon('bolt', 68, 128, 24, p.primary));
-  b.push(renderText(108, 140, `${current} ${profile.streak.days || 'hari'}`, 27, p.onSurface, 760));
+  b.push(renderText(108, 140, `${current} ${profile.streak.days || 'hari'}`, 27, p.onSurface, 800));
   b.push(renderText(108, 162, profile.streak.current || 'Current streak', 13.5, p.onSurfaceVariant, 550));
   const flat = (stats.days || []).flat().filter(Boolean) as unknown as { c: number; today: boolean }[];
   const week = flat.slice(-7);
@@ -531,7 +540,7 @@ export function generateStreakSvg(profile: ProfileConfig, stats: StatsData, p: P
   const x2 = 44 + cardW + 20;
   b.push(`<g class="rise" style="animation-delay:.22s"><rect x="${x2}" y="104" width="${cardW}" height="72" rx="16" fill="${p.surfaceContainer}"/>`);
   b.push(renderIcon('star', x2 + 24, 128, 24, p.tertiary));
-  b.push(renderText(x2 + 64, 140, `${longest} ${profile.streak.days || 'hari'}`, 27, p.onSurface, 760));
+  b.push(renderText(x2 + 64, 140, `${longest} ${profile.streak.days || 'hari'}`, 27, p.onSurface, 800));
   b.push(renderText(x2 + 64, 162, profile.streak.longest || 'Longest this year', 13.5, p.onSurfaceVariant, 550));
   const trackW = 110;
   const ratio = longest > 0 ? Math.min(1, current / longest) : 0;
@@ -635,7 +644,7 @@ export function generateShowcaseEvilSvg(p: PaletteTheme, motion = true): string 
 export function generateProjectsHeaderSvg(count: number, p: PaletteTheme, motion = true): string {
   const h = 58;
   const b: string[] = [];
-  b.push(renderText(44, 36, 'Proyek pilihan', 25, p.onSurface, 720, 'rise', 0.05, 'start', ' letter-spacing="-.3"'));
+  b.push(renderText(44, 36, 'Proyek pilihan', 25, p.onSurface, 750, 'rise', 0.05, 'start', ' letter-spacing="-.3"'));
   b.push(mono(W - 44, 34, `${count} REPO`, 11, p.onSurfaceVariant, 'fade', 0.15, 'end', 1.8));
   b.push(`<rect class="grow" style="animation-delay:.2s" x="44" y="50" width="${W - 88}" height="1.5" fill="${p.outlineVariant}"/>`);
   b.push(`<rect class="grow" style="animation-delay:.2s" x="44" y="49.25" width="44" height="3" rx="1.5" fill="${p.primary}"/>`);
