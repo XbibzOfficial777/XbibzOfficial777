@@ -1,18 +1,31 @@
 name: Update expressive profile
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'expressive/profile.json'
+      - 'expressive/scripts/**'
+      - 'expressive/src/**'
+      - '.github/workflows/expressive-profile.yml'
 permissions:
   contents: write
+concurrency:
+  group: expressive-profile
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
+          cache: npm
+          cache-dependency-path: expressive/package-lock.json
       - name: Install generator dependencies
         working-directory: expressive
         run: npm ci
@@ -27,8 +40,10 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md assets/expressive-v2 expressive/src/data/stats.json expressive/src/data/avatar.json
+          git add -A README.md assets/expressive-v2 expressive/src/data/stats.json expressive/src/data/avatar.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update expressive profile stats'
             git push
+          else
+            echo 'Profile cards already up to date.'
           fi

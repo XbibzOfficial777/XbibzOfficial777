@@ -1,80 +1,43 @@
 {
-  "stars": 26,
-  "contributions": 429,
-  "repos": 37,
-  "followers": 38,
+  "stars": 28,
+  "contributions": 489,
+  "repos": 36,
+  "followers": 50,
   "languages": [
     [
-      "Smali",
-      13479689
+      "Kotlin",
+      11959237
     ],
     [
       "JavaScript",
-      9686665
+      10062337
     ],
     [
       "Python",
-      3032837
-    ],
-    [
-      "TypeScript",
-      1992515
+      3105372
     ],
     [
       "Dart",
-      1917137
+      1845188
+    ],
+    [
+      "TypeScript",
+      1794586
     ],
     [
       "HolyC",
       704520
     ],
     [
-      "Kotlin",
-      407492
+      "Go",
+      627493
     ],
     [
-      "HTML",
-      198414
+      "Rust",
+      341015
     ]
   ],
   "days": [
-    [
-      {
-        "c": 3,
-        "day": 15,
-        "today": false
-      },
-      {
-        "c": 0,
-        "day": 16,
-        "today": false
-      },
-      {
-        "c": 2,
-        "day": 17,
-        "today": false
-      },
-      {
-        "c": 0,
-        "day": 18,
-        "today": false
-      },
-      {
-        "c": 0,
-        "day": 19,
-        "today": false
-      },
-      {
-        "c": 0,
-        "day": 20,
-        "today": false
-      },
-      {
-        "c": 64,
-        "day": 21,
-        "today": false
-      }
-    ],
     [
       {
         "c": 17,
@@ -144,18 +107,55 @@
         "today": false
       },
       {
-        "c": 0,
+        "c": 13,
         "day": 5,
+        "today": false
+      }
+    ],
+    [
+      {
+        "c": 0,
+        "day": 6,
+        "today": false
+      },
+      {
+        "c": 0,
+        "day": 7,
+        "today": false
+      },
+      {
+        "c": 1,
+        "day": 8,
+        "today": false
+      },
+      {
+        "c": 0,
+        "day": 9,
+        "today": false
+      },
+      {
+        "c": 35,
+        "day": 10,
+        "today": false
+      },
+      {
+        "c": 5,
+        "day": 11,
+        "today": false
+      },
+      {
+        "c": 18,
+        "day": 12,
         "today": true
       }
     ]
   ],
   "pins": [
     {
-      "name": "Mochy-Music",
-      "url": "https://github.com/XbibzOfficial777/Mochy-Music",
-      "text": "Pemutar musik Android modern.",
-      "fork": true,
+      "name": "TimeSic",
+      "url": "https://github.com/XbibzOfficial777/TimeSic",
+      "text": "Pemutar musik Android yang modern dan sleek.",
+      "fork": false,
       "stars": 4,
       "language": "Kotlin",
       "topics": [
@@ -169,7 +169,7 @@
     {
       "name": "evillimiter",
       "url": "https://github.com/XbibzOfficial777/evillimiter",
-      "text": "Monitor bandwidth jaringan lokal.",
+      "text": "Monitor, analisis, dan batasi bandwidth perangkat di jaringan lokal.",
       "fork": false,
       "stars": 3,
       "language": "Python",
@@ -183,7 +183,7 @@
     {
       "name": "whatsbibz",
       "url": "https://github.com/XbibzOfficial777/whatsbibz",
-      "text": "Library WhatsApp Web multi-device.",
+      "text": "Library WhatsApp Web multi-device untuk Node.js.",
       "fork": false,
       "stars": 1,
       "language": "JavaScript",
@@ -204,7 +204,7 @@
     {
       "name": "telebibz",
       "url": "https://github.com/XbibzOfficial777/telebibz",
-      "text": "Framework bot Telegram untuk Node.js.",
+      "text": "Framework bot Telegram untuk Node.js & TypeScript.",
       "fork": false,
       "stars": 1,
       "language": "JavaScript",
@@ -223,18 +223,31 @@
       ]
     },
     {
-      "name": "plinteng-ai",
-      "url": "https://github.com/XbibzOfficial777/plinteng-ai",
-      "text": "AI agent dan platform otomasi.",
+      "name": "sqlmap-hybird",
+      "url": "https://github.com/XbibzOfficial777/sqlmap-hybird",
+      "text": "Mesin deteksi SQL injection berbasis Rust + Go.",
       "fork": false,
-      "stars": 0,
-      "language": "Dart",
-      "topics": []
+      "stars": 1,
+      "language": "Go",
+      "topics": [
+        "bugbounty",
+        "cli",
+        "golang",
+        "infosec",
+        "penetration-testing",
+        "pentest",
+        "red-team",
+        "rust",
+        "security-tools",
+        "sql-injection",
+        "sqlmap",
+        "sqlmap-alternative"
+      ]
     },
     {
       "name": "Bibz-Islamic-App",
       "url": "https://github.com/XbibzOfficial777/Bibz-Islamic-App",
-      "text": "Aplikasi Al-Quran offline-first.",
+      "text": "Aplikasi Al-Quran offline-first berbasis Flutter.",
       "fork": false,
       "stars": 0,
       "language": "Dart",
@@ -242,7 +255,7 @@
     }
   ],
   "streak": {
-    "currentStreakCount": 1,
+    "currentStreakCount": 3,
     "longestStreakCount": 5
   }
 }

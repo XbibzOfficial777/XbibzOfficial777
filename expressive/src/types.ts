@@ -78,6 +78,7 @@ export interface StreakConfig {
 }
 
 export interface SocialItem {
+  label?: string;
   icon: string;
   url: string;
 }
