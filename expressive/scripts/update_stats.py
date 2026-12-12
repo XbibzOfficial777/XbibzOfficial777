@@ -36,10 +36,10 @@ for i,item in enumerate(reversed(days)):
 longest=run=0
 for item in days:
  run=run+1 if item['count']>0 else 0; longest=max(longest,run)
-selected=['Mochy-Music','evillimiter','whatsbibz','telebibz','plinteng-ai','Bibz-Islamic-App']
+selected=['TimeSic','evillimiter','whatsbibz','telebibz','plinteng-ai','Bibz-Islamic-App']
 by={r['name'].lower():r for r in repos}
 descriptions={
- 'Mochy-Music':'Pemutar musik Android modern.',
+ 'TimeSic':'Pemutar musik Android modern.',
  'evillimiter':'Monitor bandwidth jaringan lokal.',
  'whatsbibz':'Library WhatsApp Web multi-device.',
  'telebibz':'Framework bot Telegram untuk Node.js.',
