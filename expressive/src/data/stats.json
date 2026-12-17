@@ -1,8 +1,8 @@
 {
-  "stars": 28,
+  "stars": 29,
   "contributions": 503,
   "repos": 36,
-  "followers": 58,
+  "followers": 59,
   "languages": [
     [
       "Kotlin",
@@ -163,7 +163,7 @@
       "url": "https://github.com/XbibzOfficial777/evillimiter",
       "text": "Monitor dan batasi bandwidth perangkat di jaringan lokal lewat ARP/NDP spoofing.",
       "fork": false,
-      "stars": 3,
+      "stars": 4,
       "language": "Python",
       "topics": [
         "evillimiter",
