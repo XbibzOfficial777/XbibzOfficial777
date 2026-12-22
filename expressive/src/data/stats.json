@@ -2,7 +2,7 @@
   "stars": 33,
   "contributions": 507,
   "repos": 38,
-  "followers": 65,
+  "followers": 66,
   "languages": [
     [
       "Kotlin",
@@ -121,9 +121,13 @@
       {
         "c": 0,
         "day": 21,
+        "today": false
+      },
+      {
+        "c": 0,
+        "day": 22,
         "today": true
       },
-      null,
       null,
       null,
       null,
@@ -235,7 +239,7 @@
     }
   ],
   "streak": {
-    "currentStreakCount": 3,
+    "currentStreakCount": 0,
     "longestStreakCount": 5
   }
 }
