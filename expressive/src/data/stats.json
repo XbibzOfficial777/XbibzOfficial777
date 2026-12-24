@@ -1,12 +1,12 @@
 {
   "stars": 33,
-  "contributions": 507,
+  "contributions": 508,
   "repos": 38,
   "followers": 67,
   "languages": [
     [
       "Kotlin",
-      15326268
+      15338524
     ],
     [
       "JavaScript",
@@ -18,7 +18,7 @@
     ],
     [
       "Dart",
-      1845188
+      2034080
     ],
     [
       "TypeScript",
@@ -134,7 +134,7 @@
         "today": false
       },
       {
-        "c": 0,
+        "c": 1,
         "day": 24,
         "today": true
       },
@@ -235,19 +235,10 @@
         "sqlmap",
         "sqlmap-alternative"
       ]
-    },
-    {
-      "name": "Bibz-Islamic-App",
-      "url": "https://github.com/XbibzOfficial777/Bibz-Islamic-App",
-      "text": "Aplikasi Al-Quran offline-first berbasis Flutter, bisa dipakai tanpa koneksi.",
-      "fork": false,
-      "stars": 0,
-      "language": "Dart",
-      "topics": []
     }
   ],
   "streak": {
-    "currentStreakCount": 0,
+    "currentStreakCount": 1,
     "longestStreakCount": 5
   }
 }
