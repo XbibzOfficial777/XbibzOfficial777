@@ -1,12 +1,12 @@
 {
-  "stars": 37,
+  "stars": 38,
   "contributions": 603,
   "repos": 41,
-  "followers": 69,
+  "followers": 72,
   "languages": [
     [
       "Kotlin",
-      18009706
+      18512338
     ],
     [
       "JavaScript",
@@ -14,7 +14,7 @@
     ],
     [
       "Python",
-      3198446
+      3199319
     ],
     [
       "Dart",
@@ -116,9 +116,13 @@
       {
         "c": 0,
         "day": 27,
+        "today": false
+      },
+      {
+        "c": 0,
+        "day": 28,
         "today": true
       },
-      null,
       null,
       null,
       null,
@@ -222,7 +226,7 @@
     }
   ],
   "streak": {
-    "currentStreakCount": 3,
+    "currentStreakCount": 0,
     "longestStreakCount": 5
   }
 }
