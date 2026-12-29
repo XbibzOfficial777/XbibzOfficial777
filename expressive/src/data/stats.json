@@ -1,40 +1,40 @@
 {
-  "stars": 38,
-  "contributions": 607,
-  "repos": 41,
-  "followers": 73,
+  "stars": 16,
+  "contributions": 430,
+  "repos": 11,
+  "followers": 74,
   "languages": [
     [
       "Kotlin",
-      19106939
+      18052673
     ],
     [
       "JavaScript",
-      10146451
+      9999951
     ],
     [
       "Python",
-      3203592
-    ],
-    [
-      "Dart",
-      2268226
-    ],
-    [
-      "TypeScript",
-      1843756
-    ],
-    [
-      "HolyC",
-      704520
+      2518719
     ],
     [
       "Go",
       627493
     ],
     [
+      "Shell",
+      235591
+    ],
+    [
       "Rust",
-      348423
+      216720
+    ],
+    [
+      "TypeScript",
+      170870
+    ],
+    [
+      "HTML",
+      49929
     ]
   ],
   "days": [
@@ -70,14 +70,14 @@
         "today": false
       },
       {
-        "c": 1,
+        "c": 0,
         "day": 19,
         "today": false
       }
     ],
     [
       {
-        "c": 2,
+        "c": 1,
         "day": 20,
         "today": false
       },
@@ -102,12 +102,12 @@
         "today": false
       },
       {
-        "c": 26,
+        "c": 0,
         "day": 25,
         "today": false
       },
       {
-        "c": 69,
+        "c": 52,
         "day": 26,
         "today": false
       }
@@ -140,7 +140,7 @@
       "url": "https://github.com/XbibzOfficial777/TimeSic",
       "text": "Pemutar musik Android, fork Mochy Music dengan tambahan Liquid Glass.",
       "fork": false,
-      "stars": 4,
+      "stars": 0,
       "language": "Kotlin",
       "topics": [
         "audio-player",
@@ -155,7 +155,7 @@
       "url": "https://github.com/XbibzOfficial777/evillimiter",
       "text": "Monitor dan batasi bandwidth perangkat di jaringan lokal lewat ARP/NDP spoofing.",
       "fork": false,
-      "stars": 4,
+      "stars": 2,
       "language": "Python",
       "topics": [
         "evillimiter",
@@ -231,6 +231,6 @@
   ],
   "streak": {
     "currentStreakCount": 1,
-    "longestStreakCount": 5
+    "longestStreakCount": 7
   }
 }
