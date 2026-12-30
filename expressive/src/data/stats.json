@@ -1,20 +1,20 @@
 {
-  "stars": 16,
-  "contributions": 430,
-  "repos": 11,
-  "followers": 74,
+  "stars": 17,
+  "contributions": 431,
+  "repos": 12,
+  "followers": 75,
   "languages": [
     [
       "Kotlin",
-      18052673
+      21626570
     ],
     [
       "JavaScript",
-      9999951
+      10019259
     ],
     [
       "Python",
-      2518719
+      2566231
     ],
     [
       "Go",
@@ -22,19 +22,19 @@
     ],
     [
       "Shell",
-      235591
+      283805
+    ],
+    [
+      "Java",
+      250920
     ],
     [
       "Rust",
-      216720
+      224093
     ],
     [
       "TypeScript",
-      170870
-    ],
-    [
-      "HTML",
-      49929
+      187105
     ]
   ],
   "days": [
@@ -70,7 +70,7 @@
         "today": false
       },
       {
-        "c": 0,
+        "c": 1,
         "day": 19,
         "today": false
       }
@@ -126,9 +126,13 @@
       {
         "c": 4,
         "day": 29,
+        "today": false
+      },
+      {
+        "c": 0,
+        "day": 30,
         "today": true
       },
-      null,
       null,
       null,
       null
