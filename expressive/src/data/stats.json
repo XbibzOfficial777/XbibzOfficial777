@@ -131,9 +131,13 @@
       {
         "c": 0,
         "day": 30,
+        "today": false
+      },
+      {
+        "c": 0,
+        "day": 31,
         "today": true
       },
-      null,
       null,
       null
     ]
@@ -234,7 +238,7 @@
     }
   ],
   "streak": {
-    "currentStreakCount": 1,
+    "currentStreakCount": 0,
     "longestStreakCount": 7
   }
 }
