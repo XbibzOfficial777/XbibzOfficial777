@@ -1,6 +1,6 @@
 {
   "stars": 17,
-  "contributions": 431,
+  "contributions": 0,
   "repos": 12,
   "followers": 75,
   "languages": [
@@ -39,106 +39,34 @@
   ],
   "days": [
     [
-      {
-        "c": 4,
-        "day": 13,
-        "today": false
-      },
-      {
-        "c": 0,
-        "day": 14,
-        "today": false
-      },
-      {
-        "c": 0,
-        "day": 15,
-        "today": false
-      },
-      {
-        "c": 6,
-        "day": 16,
-        "today": false
-      },
-      {
-        "c": 0,
-        "day": 17,
-        "today": false
-      },
-      {
-        "c": 1,
-        "day": 18,
-        "today": false
-      },
-      {
-        "c": 1,
-        "day": 19,
-        "today": false
-      }
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
     ],
     [
-      {
-        "c": 1,
-        "day": 20,
-        "today": false
-      },
-      {
-        "c": 0,
-        "day": 21,
-        "today": false
-      },
-      {
-        "c": 0,
-        "day": 22,
-        "today": false
-      },
-      {
-        "c": 0,
-        "day": 23,
-        "today": false
-      },
-      {
-        "c": 1,
-        "day": 24,
-        "today": false
-      },
-      {
-        "c": 0,
-        "day": 25,
-        "today": false
-      },
-      {
-        "c": 52,
-        "day": 26,
-        "today": false
-      }
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
     ],
     [
+      null,
+      null,
+      null,
+      null,
+      null,
       {
         "c": 0,
-        "day": 27,
-        "today": false
-      },
-      {
-        "c": 0,
-        "day": 28,
-        "today": false
-      },
-      {
-        "c": 4,
-        "day": 29,
-        "today": false
-      },
-      {
-        "c": 0,
-        "day": 30,
-        "today": false
-      },
-      {
-        "c": 0,
-        "day": 31,
+        "day": 1,
         "today": true
       },
-      null,
       null
     ]
   ],
@@ -239,6 +167,6 @@
   ],
   "streak": {
     "currentStreakCount": 0,
-    "longestStreakCount": 7
+    "longestStreakCount": 0
   }
 }
