@@ -2,7 +2,7 @@
   "stars": 17,
   "contributions": 0,
   "repos": 12,
-  "followers": 75,
+  "followers": 76,
   "languages": [
     [
       "Kotlin",
@@ -65,9 +65,13 @@
       {
         "c": 0,
         "day": 1,
-        "today": true
+        "today": false
       },
-      null
+      {
+        "c": 0,
+        "day": 2,
+        "today": true
+      }
     ]
   ],
   "pins": [
